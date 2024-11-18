@@ -6,12 +6,16 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 19:19:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/18 19:44:24 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/18 20:39:55 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include <stdio.h>
 
 int	ft_printf(const char *msg, ...);
 
 int	ft_printf(const char *msg, ...)
 {
+	printf("%s", msg);
+	return (0);
 }
