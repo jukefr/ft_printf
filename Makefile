@@ -1,7 +1,7 @@
 NAME := libftprintf.a
 
 SRCS := \
-	ft_printf.c \
+	ft_printf.c
 
 OBJS := $(SRCS:.c=.o)
 
