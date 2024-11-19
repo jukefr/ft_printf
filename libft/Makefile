@@ -1,3 +1,15 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2024/11/19 12:56:35 by kjullien          #+#    #+#              #
+#    Updated: 2024/11/19 12:56:43 by kjullien         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 NAME := libft.a
 
 SRCS := \
@@ -53,8 +65,11 @@ BONUS_OBJS := $(BONUS:.c=.o)
 
 all: $(NAME)
 
-bonus: all $(BONUS_OBJS)
+bonus: .bonus_has_compiled
+
+.bonus_has_compiled: libft.a $(BONUS_OBJS)
 	ar -r -c -s $(NAME) $(BONUS_OBJS)
+	touch .bonus_has_compiled
 
 $(NAME): $(OBJS)
 	ar -r -c -s $(NAME) $(OBJS)
@@ -64,6 +79,7 @@ $(NAME): $(OBJS)
 
 clean:
 	rm -f $(OBJS) $(BONUS_OBJS)
+	rm -f .bonus_has_compiled
 
 fclean: clean
 	rm -f $(NAME)

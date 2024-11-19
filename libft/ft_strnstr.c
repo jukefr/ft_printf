@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/11 12:09:46 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/14 22:34:51 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/19 11:02:30 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,10 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	counter;
 	size_t	little_len;
+	size_t	big_len;
 
+	big_len = ft_strlen(big);
+	(void) big_len;
 	if (little[0] == '\0')
 		return ((char *)big);
 	little_len = ft_strlen(little);
