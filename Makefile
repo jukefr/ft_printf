@@ -1,11 +1,14 @@
 NAME := libftprintf.a
 
 SRCS := \
-	ft_printf.c
+	ft_printf.c \
+	ft_printf_integer.c \
+	ft_printf_unsigned_integer.c \
+	ft_printf_hexadecimal.c
 
 OBJS := $(SRCS:.c=.o)
 
-BONUS := 
+BONUS :=
 
 BONUS_OBJS := $(BONUS:.c=.o)
 

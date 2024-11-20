@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 19:19:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 14:15:02 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/20 17:32:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,16 +17,35 @@
 #include <unistd.h>
 
 static void	ft_printf_print_pointer(void *pVoid, int *counter);
-static void	ft_printf_print_decimal(double d, int *counter);
-static void	ft_printf_print_unsigned_decimal(double d, int *counter);
 static void	ft_printf_print_lower_hexadecimal(int i, int *counter);
 static void	ft_printf_print_upper_hexadecimal(int i, int *counter);
-static void	ft_printf_print_integer(int n, int *counter);
+void		ft_printf_pint_unsigned_integer(unsigned int n, int *counter);
+void		ft_printf_print_integer(int n, int *counter);
 static void	ft_printf_print_char(char c, int *counter);
 static void	ft_printf_print_str(char *str, int *counter);
 static void	ft_printf_handle(va_list args, char next_char, int *counter);
 int			ft_printf(const char *msg, ...);
 
+static void	ft_printf_print_upper_hexadecimal(int i, int *counter)
+{
+	(void)i;
+	(void)counter;
+}
+
+static void	ft_printf_print_lower_hexadecimal(int i, int *counter)
+{
+	(void)i;
+	(void)counter;
+}
+
+static void	ft_printf_print_pointer(void *pVoid, int *counter)
+{
+	uintptr_t	p;
+
+	(void)counter;
+	p = (uintptr_t)pVoid;
+	(void)p;
+}
 
 static void	ft_printf_print_char(char c, int *counter)
 {
@@ -50,12 +69,10 @@ static void	ft_printf_handle(va_list args, char next_char, int *counter)
 		ft_printf_print_str(va_arg(args, char *), counter);
 	else if (next_char == 'p')
 		ft_printf_print_pointer(va_arg(args, void *), counter);
-	else if (next_char == 'd')
-		ft_printf_print_decimal(va_arg(args, double), counter);
-	else if (next_char == 'i')
+	else if (next_char == 'd' || next_char == 'i')
 		ft_printf_print_integer(va_arg(args, int), counter);
 	else if (next_char == 'u')
-		ft_printf_print_unsigned_decimal(va_arg(args, double), counter);
+		ft_printf_pint_unsigned_integer(va_arg(args, unsigned int), counter);
 	else if (next_char == 'x')
 		ft_printf_print_lower_hexadecimal(va_arg(args, int), counter);
 	else if (next_char == 'X')
@@ -67,39 +84,6 @@ static void	ft_printf_handle(va_list args, char next_char, int *counter)
 		ft_printf_print_char('%', counter);
 		ft_printf_print_char(next_char, counter);
 	}
-}
-
-static void	ft_printf_print_upper_hexadecimal(int i, int *counter)
-{
-	(void)i;
-	(void)counter;
-}
-
-static void	ft_printf_print_lower_hexadecimal(int i, int *counter)
-{
-	(void)i;
-	(void)counter;
-}
-
-static void	ft_printf_print_unsigned_decimal(double d, int *counter)
-{
-	(void)d;
-	(void)counter;
-}
-
-static void	ft_printf_print_decimal(double d, int *counter)
-{
-	(void)d;
-	(void)counter;
-}
-
-static void	ft_printf_print_pointer(void *pVoid, int *counter)
-{
-	uintptr_t	p;
-
-	(void)counter;
-	p = (uintptr_t)pVoid;
-	(void)p;
 }
 
 int	ft_printf(const char *msg, ...)
