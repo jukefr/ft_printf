@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 19:19:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 17:32:21 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/20 20:30:51 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,27 +16,14 @@
 #include <stdint.h>
 #include <unistd.h>
 
-static void	ft_printf_print_pointer(void *pVoid, int *counter);
-static void	ft_printf_print_lower_hexadecimal(int i, int *counter);
-static void	ft_printf_print_upper_hexadecimal(int i, int *counter);
+void	ft_printf_print_pointer(uintptr_t *i, unsigned int *counter);
+void		ft_printf_print_hexadecimal(unsigned int i, int *counter, int is_upper);
 void		ft_printf_pint_unsigned_integer(unsigned int n, int *counter);
 void		ft_printf_print_integer(int n, int *counter);
 static void	ft_printf_print_char(char c, int *counter);
 static void	ft_printf_print_str(char *str, int *counter);
 static void	ft_printf_handle(va_list args, char next_char, int *counter);
 int			ft_printf(const char *msg, ...);
-
-static void	ft_printf_print_upper_hexadecimal(int i, int *counter)
-{
-	(void)i;
-	(void)counter;
-}
-
-static void	ft_printf_print_lower_hexadecimal(int i, int *counter)
-{
-	(void)i;
-	(void)counter;
-}
 
 static void	ft_printf_print_pointer(void *pVoid, int *counter)
 {
@@ -49,14 +36,14 @@ static void	ft_printf_print_pointer(void *pVoid, int *counter)
 
 static void	ft_printf_print_char(char c, int *counter)
 {
-	*counter += write(STDOUT_FILENO, &c, 1);
+	*counter += (int)write(STDOUT_FILENO, &c, 1);
 }
 
 static void	ft_printf_print_str(char *str, int *counter)
 {
 	while (*str)
 	{
-		*counter += write(STDOUT_FILENO, str, 1);
+		*counter += (int)write(STDOUT_FILENO, str, 1);
 		str++;
 	}
 }
@@ -74,9 +61,9 @@ static void	ft_printf_handle(va_list args, char next_char, int *counter)
 	else if (next_char == 'u')
 		ft_printf_pint_unsigned_integer(va_arg(args, unsigned int), counter);
 	else if (next_char == 'x')
-		ft_printf_print_lower_hexadecimal(va_arg(args, int), counter);
+		ft_printf_print_hexadecimal(va_arg(args, unsigned int), counter, 0);
 	else if (next_char == 'X')
-		ft_printf_print_upper_hexadecimal(va_arg(args, int), counter);
+		ft_printf_print_hexadecimal(va_arg(args, unsigned int), counter, 1);
 	else if (next_char == '%')
 		ft_printf_print_char('%', counter);
 	else
@@ -104,7 +91,7 @@ int	ft_printf(const char *msg, ...)
 		}
 		else
 		{
-			counter += write(STDOUT_FILENO, &msg[index], 1);
+			counter += (int)write(STDOUT_FILENO, &msg[index], 1);
 		}
 		index++;
 	}

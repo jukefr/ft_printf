@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 16:23:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 17:38:22 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/20 20:01:44 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ void	ft_printf_print_integer(int n, int *counter)
 	index = 0;
 	while (r[index])
 	{
-		*counter += write(STDOUT_FILENO, &r[index], 1);
+		*counter += (int)write(STDOUT_FILENO, &r[index], 1);
 		index++;
 	}
 }

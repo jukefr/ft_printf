@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 16:23:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 19:27:56 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/20 20:00:30 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ void	ft_printf_pint_unsigned_integer(unsigned int n, int *counter)
 	index = 0;
 	while (r[index])
 	{
-		*counter += write(STDOUT_FILENO, &r[index], 1);
+		*counter += (int)write(STDOUT_FILENO, &r[index], 1);
 		index++;
 	}
 }
