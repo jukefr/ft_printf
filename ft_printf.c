@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 19:19:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 20:30:51 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/20 22:56:47 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,23 +16,15 @@
 #include <stdint.h>
 #include <unistd.h>
 
-void	ft_printf_print_pointer(uintptr_t *i, unsigned int *counter);
-void		ft_printf_print_hexadecimal(unsigned int i, int *counter, int is_upper);
+void		ft_printf_print_pointer(uintptr_t ptr, int *counter);
+void		ft_printf_print_hexadecimal(unsigned int i, int *counter,
+				int is_upper);
 void		ft_printf_pint_unsigned_integer(unsigned int n, int *counter);
 void		ft_printf_print_integer(int n, int *counter);
 static void	ft_printf_print_char(char c, int *counter);
 static void	ft_printf_print_str(char *str, int *counter);
 static void	ft_printf_handle(va_list args, char next_char, int *counter);
 int			ft_printf(const char *msg, ...);
-
-static void	ft_printf_print_pointer(void *pVoid, int *counter)
-{
-	uintptr_t	p;
-
-	(void)counter;
-	p = (uintptr_t)pVoid;
-	(void)p;
-}
 
 static void	ft_printf_print_char(char c, int *counter)
 {
@@ -55,7 +47,7 @@ static void	ft_printf_handle(va_list args, char next_char, int *counter)
 	else if (next_char == 's')
 		ft_printf_print_str(va_arg(args, char *), counter);
 	else if (next_char == 'p')
-		ft_printf_print_pointer(va_arg(args, void *), counter);
+		ft_printf_print_pointer(va_arg(args, uintptr_t), counter);
 	else if (next_char == 'd' || next_char == 'i')
 		ft_printf_print_integer(va_arg(args, int), counter);
 	else if (next_char == 'u')

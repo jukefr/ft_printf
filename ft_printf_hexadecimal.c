@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 16:23:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 20:44:26 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/20 22:58:00 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,22 +35,27 @@ void	ft_printf_print_hexadecimal(unsigned int i, int *counter, int is_upper)
 		*counter += (int)write(STDOUT_FILENO, &res[index], 1);
 }
 
-void	ft_printf_print_pointer(uintptr_t i, unsigned int *counter)
+void	ft_printf_print_pointer(uintptr_t ptr, int *counter)
 {
 	char *hextable;
 	char res[50];
 	int index;
 
+	if ((void *) ptr == NULL)
+	{
+		counter += write(STDOUT_FILENO, "0x0", 3);
+		return ;
+	}
 	hextable = "0123456789abcdef";
 	index = 0;
-	while (i != 0)
+	while (ptr != 0)
 	{
-		res[index] = hextable[i % 16];
-		i /= 16;
+		res[index] = hextable[ptr % 16];
+		ptr /= 16;
 		index++;
 	}
-	*counter += (int)write(STDOUT_FILENO, &"0", 1);
-	*counter += (int)write(STDOUT_FILENO, &"x", 1);
+	*counter += (int)write(STDOUT_FILENO, "0", 1);
+	*counter += (int)write(STDOUT_FILENO, "x", 1);
 	while (--index >= 0)
 		*counter += (int)write(STDOUT_FILENO, &res[index], 1);
 }
