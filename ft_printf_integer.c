@@ -6,11 +6,10 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 16:23:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 20:01:44 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/21 18:12:23 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft/libft.h"
 #include <limits.h>
 #include <stdint.h>
 #include <unistd.h>
