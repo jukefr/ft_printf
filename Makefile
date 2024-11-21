@@ -8,14 +8,7 @@ SRCS := \
 
 OBJS := $(SRCS:.c=.o)
 
-BONUS :=
-
-BONUS_OBJS := $(BONUS:.c=.o)
-
 all: $(NAME)
-
-bonus: all $(BONUS_OBJS)
-	ar -r -c -s $(NAME) $(BONUS_OBJS)
 
 $(NAME): $(OBJS)
 	ar -r -c -s $(NAME) $(OBJS)
@@ -24,11 +17,11 @@ $(NAME): $(OBJS)
 	cc -Wall -Wextra -Werror -I. -c -o $@ $<
 
 clean:
-	rm -f $(OBJS) $(BONUS_OBJS)
+	rm -f $(OBJS)
 
 fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re
+.PHONY: all clean fclean re
