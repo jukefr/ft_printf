@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 16:23:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/21 18:12:23 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/21 18:18:14 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,8 +80,8 @@ static void	ft_itoa_r(int n, char *r)
 
 void	ft_printf_print_integer(int n, int *counter)
 {
-	char r[12];
-	int index;
+	char	r[12];
+	int		index;
 
 	ft_itoa_r(n, r);
 	index = 0;
