@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/20 16:23:39 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 22:58:00 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/21 14:10:05 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,11 @@ void	ft_printf_print_hexadecimal(unsigned int i, int *counter, int is_upper)
 	char	res[8];
 	int		index;
 
+
+	if (i == 0)
+	{
+		*counter += (int)write(STDOUT_FILENO, "0", 1);
+	}
 	if (is_upper)
 		hextable = "0123456789ABCDEF";
 	else
@@ -43,7 +48,7 @@ void	ft_printf_print_pointer(uintptr_t ptr, int *counter)
 
 	if ((void *) ptr == NULL)
 	{
-		counter += write(STDOUT_FILENO, "0x0", 3);
+		*counter += (int)write(STDOUT_FILENO, "(nil)", 5);
 		return ;
 	}
 	hextable = "0123456789abcdef";

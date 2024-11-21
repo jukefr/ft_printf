@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/18 19:19:37 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/20 22:56:47 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/21 14:05:22 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,11 @@ static void	ft_printf_print_char(char c, int *counter)
 
 static void	ft_printf_print_str(char *str, int *counter)
 {
+	if (str == NULL)
+	{
+		*counter += (int)write(STDOUT_FILENO, "(null)", 6);
+		return ;
+	}
 	while (*str)
 	{
 		*counter += (int)write(STDOUT_FILENO, str, 1);
